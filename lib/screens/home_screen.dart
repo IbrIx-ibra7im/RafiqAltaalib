@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/exam_dataset.dart';
+import '../services/update_service.dart';
+import '../widgets/update_dialog.dart';
 import 'model_answers_screen.dart';
 import 'quiz_screen.dart';
 import 'flashcards_screen.dart';
@@ -7,8 +9,51 @@ import 'mock_exam_screen.dart';
 import 'search_screen.dart';
 import 'about_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  AppReleaseInfo? _availableUpdate;
+  String _currentAppVersion = '1.0.0';
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _silentAutoCheckUpdate();
+    });
+  }
+
+  /// فحص تلقائي صامت للتحديثات عند الإقلاع دون إزعاج المستخدم
+  Future<void> _silentAutoCheckUpdate() async {
+    try {
+      final isAutoCheckEnabled = await UpdateService.isAutoCheckEnabled();
+      if (!isAutoCheckEnabled || !mounted) return;
+
+      final result = await UpdateService().checkForUpdate();
+      if (!mounted) return;
+
+      if (result.status == UpdateStatus.updateAvailable && result.latestRelease != null) {
+        setState(() {
+          _availableUpdate = result.latestRelease;
+          _currentAppVersion = result.currentVersion;
+        });
+
+        // إظهار نافذة التحديث الاحترافية
+        UpdateDialog.show(
+          context,
+          currentVersion: result.currentVersion,
+          releaseInfo: result.latestRelease!,
+        );
+      }
+    } catch (_) {
+      // تجاهل أخطاء الشبكة أثناء الفحص الصامت لعدم إزعاج المستخدم
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +68,22 @@ class HomeScreen extends StatelessWidget {
         ),
         centerTitle: true,
         actions: [
+          if (_availableUpdate != null)
+            IconButton(
+              icon: const Badge(
+                label: Text('جديد'),
+                backgroundColor: Colors.amber,
+                child: Icon(Icons.system_update, color: Colors.white),
+              ),
+              tooltip: 'تحديث جديد متوفر!',
+              onPressed: () {
+                UpdateDialog.show(
+                  context,
+                  currentVersion: _currentAppVersion,
+                  releaseInfo: _availableUpdate!,
+                );
+              },
+            ),
           IconButton(
             icon: const Icon(Icons.search),
             tooltip: 'بحث في الأسئلة',
@@ -35,7 +96,7 @@ class HomeScreen extends StatelessWidget {
           ),
           IconButton(
             icon: const Icon(Icons.info_outline),
-            tooltip: 'عن الامتحان والمقرر',
+            tooltip: 'عن الامتحان والمقرر والتحديثات',
             onPressed: () {
               Navigator.push(
                 context,
@@ -51,6 +112,45 @@ class HomeScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // شريط إشعار بوجود تحديث جديد إن وجد
+            if (_availableUpdate != null) ...[
+              Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: BoxDecoration(
+                  color: Colors.amber.shade100,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: Colors.amber.shade600),
+                ),
+                child: Row(
+                  children: [
+                    const Text('🚀', style: TextStyle(fontSize: 20)),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'إصدار جديد متوفر الآن (${_availableUpdate!.version})! اضغط للتحميل.',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.amber.shade900,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        UpdateDialog.show(
+                          context,
+                          currentVersion: _currentAppVersion,
+                          releaseInfo: _availableUpdate!,
+                        );
+                      },
+                      child: const Text('عرض', style: TextStyle(fontWeight: FontWeight.bold)),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+
             // University & Exam Header Banner
             Container(
               decoration: BoxDecoration(

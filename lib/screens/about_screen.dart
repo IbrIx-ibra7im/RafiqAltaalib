@@ -1,8 +1,101 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import '../data/exam_dataset.dart';
+import '../services/update_service.dart';
+import '../widgets/update_dialog.dart';
 
-class AboutScreen extends StatelessWidget {
+class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
+
+  @override
+  State<AboutScreen> createState() => _AboutScreenState();
+}
+
+class _AboutScreenState extends State<AboutScreen> {
+  String _appVersion = '1.0.0';
+  bool _isCheckingUpdate = false;
+  bool _autoCheckUpdates = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAppInfoAndSettings();
+  }
+
+  Future<void> _loadAppInfoAndSettings() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      final autoCheck = await UpdateService.isAutoCheckEnabled();
+      if (mounted) {
+        setState(() {
+          _appVersion = info.version;
+          _autoCheckUpdates = autoCheck;
+        });
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _manualCheckForUpdate() async {
+    setState(() {
+      _isCheckingUpdate = true;
+    });
+
+    final service = UpdateService();
+    final result = await service.checkForUpdate();
+
+    if (!mounted) return;
+
+    setState(() {
+      _isCheckingUpdate = false;
+    });
+
+    if (result.status == UpdateStatus.updateAvailable && result.latestRelease != null) {
+      UpdateDialog.show(
+        context,
+        currentVersion: result.currentVersion,
+        releaseInfo: result.latestRelease!,
+      );
+    } else if (result.status == UpdateStatus.upToDate) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: const Color(0xFF1B5E20),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          content: Row(
+            children: [
+              const Icon(Icons.check_circle, color: Colors.white),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'أنت تستخدم أحدث إصدار بالفعل (${result.currentVersion})! 👍',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: Colors.orange.shade800,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          content: Row(
+            children: [
+              const Icon(Icons.info_outline, color: Colors.white),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  result.errorMessage ?? 'تعذر جلب التحديثات حالياً.',
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +175,62 @@ class AboutScreen extends StatelessWidget {
                 _buildInfoRow('الزمن المخصص:', meta.duration),
                 _buildInfoRow('عدد صفحات الامتحان:', '4 صفحات'),
                 _buildInfoRow('مجموع الأسئلة:', '4 أسئلة رئيسية تضم 27 سؤالاً فرعياً'),
+              ],
+            ),
+
+            const SizedBox(height: 16),
+
+            // System Updates Card (نظام التحديثات الجديد)
+            _buildSectionCard(
+              title: 'تحديثات وإصدار التطبيق (GitHub Releases)',
+              icon: Icons.system_update_alt,
+              children: [
+                _buildInfoRow('الإصدار المثبت:', 'v$_appVersion'),
+                _buildInfoRow('مستودع المشروع:', 'GitHub: RafiqAltaalib'),
+                const Divider(height: 16),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text(
+                    'فحص التحديثات تلقائياً عند الإقلاع',
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: const Text(
+                    'التحقق بصمت في الخلفية وتنبيهك عند توفر إصدار جديد.',
+                    style: TextStyle(fontSize: 11),
+                  ),
+                  value: _autoCheckUpdates,
+                  activeTrackColor: const Color(0xFF1B5E20),
+                  onChanged: (val) async {
+                    setState(() {
+                      _autoCheckUpdates = val;
+                    });
+                    await UpdateService.setAutoCheckEnabled(val);
+                  },
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    icon: _isCheckingUpdate
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                          )
+                        : const Icon(Icons.refresh, size: 18),
+                    label: Text(
+                      _isCheckingUpdate ? 'جاري الفحص الآن...' : 'البحث عن تحديثات الآن',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF1B5E20),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                    onPressed: _isCheckingUpdate ? null : _manualCheckForUpdate,
+                  ),
+                ),
               ],
             ),
 
@@ -171,7 +320,7 @@ class AboutScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 130,
+            width: 140,
             child: Text(
               label,
               style: const TextStyle(
