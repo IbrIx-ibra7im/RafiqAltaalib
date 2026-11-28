@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../data/exam_dataset.dart';
+import '../models/exam_models.dart';
 import 'library_screen.dart';
 import 'quiz_screen.dart';
+import 'pomodoro_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -68,6 +70,110 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: const Text('حفظ التعديل'),
           ),
         ],
+      ),
+    );
+  }
+
+  void _addNewQuestionDialog() {
+    final promptController = TextEditingController();
+    final answerController = TextEditingController();
+    bool isTrue = true;
+
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDlgState) => AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          title: const Text('إضافة سؤال تدريبي جديد', textAlign: TextAlign.center),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('نص السؤال:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                const SizedBox(height: 6),
+                TextField(
+                  controller: promptController,
+                  maxLines: 2,
+                  decoration: InputDecoration(
+                    hintText: 'اكتب نص السؤال هنا...',
+                    filled: true,
+                    fillColor: Colors.grey.shade100,
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text('نوع الإجابة الصحيحة (صح أو خطأ):', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    ChoiceChip(
+                      label: const Text('صح ( ✓ )'),
+                      selected: isTrue,
+                      onSelected: (val) => setDlgState(() => isTrue = true),
+                      selectedColor: const Color(0xFF1B5E20),
+                      labelStyle: TextStyle(color: isTrue ? Colors.white : Colors.black87),
+                    ),
+                    const SizedBox(width: 8),
+                    ChoiceChip(
+                      label: const Text('خطأ ( x )'),
+                      selected: !isTrue,
+                      onSelected: (val) => setDlgState(() => isTrue = false),
+                      selectedColor: Colors.red.shade800,
+                      labelStyle: TextStyle(color: !isTrue ? Colors.white : Colors.black87),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                const Text('التفسير والشرح العلمي:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                const SizedBox(height: 6),
+                TextField(
+                  controller: answerController,
+                  maxLines: 2,
+                  decoration: InputDecoration(
+                    hintText: 'اكتب سبب الإجابة أو الشرح التوضيحي...',
+                    filled: true,
+                    fillColor: Colors.grey.shade100,
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('إلغاء'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF1B5E20), foregroundColor: Colors.white),
+              onPressed: () {
+                if (promptController.text.trim().isNotEmpty) {
+                  final newQ = QuestionItem(
+                    id: 'custom_${DateTime.now().millisecondsSinceEpoch}',
+                    sectionNumber: 'سؤال مخصص',
+                    type: QuestionType.trueFalse,
+                    prompt: promptController.text.trim(),
+                    correctBoolAnswer: isTrue,
+                    modelAnswer: isTrue ? '( ✓ ) العبارة صحيحة.' : '( x ) العبارة خطأ.',
+                    explanation: answerController.text.trim().isNotEmpty
+                        ? answerController.text.trim()
+                        : 'سؤال تدريبي تم إضافته عبر لوحة التحكم.',
+                    category: 'أسئلة وتدريبات مخصصة',
+                  );
+                  setState(() {
+                    ExamDataset.trueFalseQuestions.add(newQ);
+                  });
+                  Navigator.pop(ctx);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('تمت إضافة السؤال بنجاح إلى بنك الأسئلة!')),
+                  );
+                }
+              },
+              child: const Text('إضافة للبنك'),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -232,6 +338,31 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   MaterialPageRoute(builder: (_) => const LibraryScreen()),
                 );
               },
+            ),
+
+            const SizedBox(height: 10),
+
+            _buildActionCard(
+              title: 'مؤقت بومودورو للتركيز وإدارة وقت المذاكرة',
+              subtitle: 'جلسات عمل مركزة 25 دقيقة واستراحات لتجديد النشاط.',
+              icon: Icons.timer_outlined,
+              color: const Color(0xFFC2185B),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const PomodoroScreen()),
+                );
+              },
+            ),
+
+            const SizedBox(height: 10),
+
+            _buildActionCard(
+              title: 'إضافة سؤال تدريبي جديد إلى البنك',
+              subtitle: 'توسيع بنك الأسئلة بأسئلة وملاحظات تفاعلية مخصصة.',
+              icon: Icons.add_circle_outline,
+              color: const Color(0xFF1B5E20),
+              onTap: _addNewQuestionDialog,
             ),
 
             const SizedBox(height: 10),

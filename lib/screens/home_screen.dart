@@ -11,6 +11,7 @@ import 'about_screen.dart';
 import 'library_screen.dart';
 import 'dashboard_screen.dart';
 import 'settings_screen.dart';
+import 'pomodoro_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -389,6 +390,23 @@ class _HomeScreenState extends State<HomeScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const FlashcardsScreen()),
+                );
+              },
+            ),
+
+            const SizedBox(height: 12),
+
+            _buildActionTile(
+              context,
+              title: 'مؤقت بومودورو للتركيز والمذاكرة (Pomodoro)',
+              subtitle: 'جلسات تركيز 25 دقيقة تعقبها استراحات منتظمة لكسر التسويف والحفاظ على الطاقة الذهنية.',
+              icon: Icons.timer_outlined,
+              color: const Color(0xFFC2185B),
+              badge: 'مؤقت المذاكرة',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const PomodoroScreen()),
                 );
               },
             ),
