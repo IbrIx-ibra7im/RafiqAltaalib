@@ -221,7 +221,7 @@ class _AboutScreenState extends State<AboutScreen> {
                   width: double.infinity,
                   child: OutlinedButton.icon(
                     icon: const Icon(Icons.download_for_offline, size: 18),
-                    label: const Text('تحميل نسخة APK الرسمية (v1.0.0)'),
+                    label: const Text('تحميل نسخة APK الرسمية (v1.0.1)'),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: const Color(0xFF1B5E20),
                       side: const BorderSide(color: Color(0xFF1B5E20)),
