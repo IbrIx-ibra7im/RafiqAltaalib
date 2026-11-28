@@ -108,6 +108,10 @@ class UpdateService {
   static const String defaultOwner = 'IbrIx-ibra7im';
   static const String defaultRepo = 'RafiqAltaalib';
   static const String prefAutoCheckKey = 'pref_auto_check_updates_enabled';
+  static const String latestApkDownloadUrl =
+      'https://github.com/IbrIx-ibra7im/RafiqAltaalib/releases/download/v1.0.0/RafiqAltaalib-v1.0.0.apk';
+  static const String latestReleasePageUrl =
+      'https://github.com/IbrIx-ibra7im/RafiqAltaalib/releases/latest';
 
   final String owner;
   final String repo;

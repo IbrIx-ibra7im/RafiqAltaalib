@@ -216,6 +216,23 @@ class _AboutScreenState extends State<AboutScreen> {
                     onPressed: _isCheckingUpdate ? null : _manualCheckForUpdate,
                   ),
                 ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.download_for_offline, size: 18),
+                    label: const Text('تحميل نسخة APK الرسمية (v1.0.0)'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF1B5E20),
+                      side: const BorderSide(color: Color(0xFF1B5E20)),
+                      padding: const EdgeInsets.symmetric(vertical: 11),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                    onPressed: () {
+                      UpdateService.launchUpdateUrl(UpdateService.latestApkDownloadUrl);
+                    },
+                  ),
+                ),
               ],
             ),
 
