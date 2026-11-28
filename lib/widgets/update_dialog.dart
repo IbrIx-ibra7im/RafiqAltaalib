@@ -236,11 +236,11 @@ class UpdateDialog extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // زر رئيسي: تحديث الآن
+                  // زر رئيسي: تحديث الآن (الانتقال إلى الرابط المباشر)
                   ElevatedButton.icon(
-                    icon: const Icon(Icons.download, size: 20),
+                    icon: const Icon(Icons.open_in_browser, size: 20),
                     label: const Text(
-                      'تحديث الآن',
+                      'تحديث الآن (الانتقال إلى GitHub)',
                       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
                     ),
                     style: ElevatedButton.styleFrom(
@@ -251,7 +251,7 @@ class UpdateDialog extends StatelessWidget {
                       elevation: 2,
                     ),
                     onPressed: () {
-                      UpdateService.launchUpdateUrl(releaseInfo.downloadUrl);
+                      UpdateService.launchUpdateUrl('https://github.com/IbrIx-ibra7im/RafiqAltaalib');
                     },
                   ),
 

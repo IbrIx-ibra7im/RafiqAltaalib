@@ -10,7 +10,7 @@
 [![Flutter](https://img.shields.io/badge/Flutter-3.41+-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.11+-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-[![Download APK](https://img.shields.io/badge/Download-APK%20(v1.0.1)-E65100?style=for-the-badge&logo=android&logoColor=white)](https://github.com/IbrIx-ibra7im/RafiqAltaalib/releases/download/v1.0.1/RafiqAltaalib-v1.0.1.apk)
+[![Download APK](https://img.shields.io/badge/Download-APK%20(v1.1.0)-E65100?style=for-the-badge&logo=android&logoColor=white)](https://github.com/IbrIx-ibra7im/RafiqAltaalib/releases/download/v1.1.0/RafiqAltaalib-v1.1.0.apk)
 [![GitHub release](https://img.shields.io/github/v/release/IbrIx-ibra7im/RafiqAltaalib?style=for-the-badge&color=2E7D32)](https://github.com/IbrIx-ibra7im/RafiqAltaalib/releases)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Windows%20%7C%20iOS%20%7C%20Web-4CAF50?style=for-the-badge)](https://flutter.dev)
 
@@ -26,7 +26,7 @@
 
 | نوع الملف | رقم الإصدار | الحجم | التوافق | رابط التحميل المباشر |
 | :---: | :---: | :---: | :---: | :---: |
-| **Android APK** | `v1.0.1` | `48.6 MB` | أندرويد 5.0+ | [📲 **اضغط هنا لتحميل ملف APK**](https://github.com/IbrIx-ibra7im/RafiqAltaalib/releases/download/v1.0.1/RafiqAltaalib-v1.0.1.apk) |
+| **Android APK** | `v1.1.0` | `48.7 MB` | أندرويد 5.0+ | [📲 **اضغط هنا لتحميل ملف APK**](https://github.com/IbrIx-ibra7im/RafiqAltaalib/releases/download/v1.1.0/RafiqAltaalib-v1.1.0.apk) |
 
 </div>
 

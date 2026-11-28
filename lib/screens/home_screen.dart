@@ -8,6 +8,9 @@ import 'flashcards_screen.dart';
 import 'mock_exam_screen.dart';
 import 'search_screen.dart';
 import 'about_screen.dart';
+import 'library_screen.dart';
+import 'dashboard_screen.dart';
+import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -84,6 +87,26 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
             ),
+          IconButton(
+            icon: const Icon(Icons.dashboard_customize_outlined),
+            tooltip: 'لوحة التحكم',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const DashboardScreen()),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: 'الإعدادات',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const SettingsScreen()),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.search),
             tooltip: 'بحث في الأسئلة',
@@ -211,7 +234,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _buildHeaderTag(Icons.school, 'تصنيف النبات'),
+                      _buildHeaderTag(Icons.school, 'المهارات الجامعية'),
                       _buildHeaderTag(Icons.timer_outlined, 'الزمن: 3 ساعات'),
                     ],
                   ),
@@ -272,6 +295,40 @@ class _HomeScreenState extends State<HomeScreen> {
 
             _buildActionTile(
               context,
+              title: 'حقيبة الطالب والمكتبة الرقمية (PDF)',
+              subtitle: 'ارفع وتصفح مذكراتك وكتبك بصيغة PDF وأنشئ مكتبتك الدراسية الخاصة.',
+              icon: Icons.folder_shared,
+              color: const Color(0xFFE65100),
+              badge: 'رفع وتصفح PDF',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LibraryScreen()),
+                );
+              },
+            ),
+
+            const SizedBox(height: 12),
+
+            _buildActionTile(
+              context,
+              title: 'لوحة التحكم والمتابعة (Dashboard)',
+              subtitle: 'متابعة الإحصائيات الأكاديمية وإدارة المحتوى والرسائل التوجيهية.',
+              icon: Icons.admin_panel_settings,
+              color: const Color(0xFF00695C),
+              badge: 'لوحة التحكم',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const DashboardScreen()),
+                );
+              },
+            ),
+
+            const SizedBox(height: 12),
+
+            _buildActionTile(
+              context,
               title: 'الحلول النموذجية والشروحات التأسيسية',
               subtitle: 'استعراض بنك الأسئلة كاملاً بجميع أجزائه مع إجابات نموذجية وتفسيرات علمية عميقة.',
               icon: Icons.menu_book,
@@ -324,7 +381,7 @@ class _HomeScreenState extends State<HomeScreen> {
             _buildActionTile(
               context,
               title: 'بطاقات الاسترجاع السريع (Flashcards)',
-              subtitle: 'مراجعة بصرية للمصطلحات، العلماء وإنجازاتهم، أجزاء شعرة القطن، وفوائد الهشاب.',
+              subtitle: 'مراجعة بصرية للمصطلحات، استراتيجيات المذاكرة، وأساليب إدارة الوقت.',
               icon: Icons.flip_to_back,
               color: const Color(0xFF6A1B9A),
               badge: 'تثبيت الحفظ',

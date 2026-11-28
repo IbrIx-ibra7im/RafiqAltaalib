@@ -107,7 +107,7 @@ class _MockExamScreenState extends State<MockExamScreen> {
                     Text('محاكي الامتحان الشامل والتقييم الذاتي', style: TextStyle(color: Colors.grey[700])),
                     const SizedBox(height: 10),
                     const Text(
-                      'بنك أسئلة وتدريبات مقرر تصنيف النبات',
+                      'بنك أسئلة وتدريبات المهارات الجامعية والتفوق',
                       textAlign: TextAlign.center,
                       style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
                     ),

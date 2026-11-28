@@ -19,7 +19,7 @@ class QuestionItem {
   final String modelAnswer; // Detailed text answer
   final String explanation; // Scientific explanation
   final List<String> keyPoints; // Bullet points for easy studying
-  final String category; // e.g., "تاريخ التصنيف", "مورفولوجيا وتشريح", "فصائل نباتية"
+  final String category; // e.g., "مهارات المذاكرة", "مناهج البحث", "الذكاء الاصطناعي"
 
   const QuestionItem({
     required this.id,
