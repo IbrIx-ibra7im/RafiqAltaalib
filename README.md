@@ -1,17 +1,178 @@
-# my_app
+<div align="center">
 
-A new Flutter project.
+# 🌿 رفيق الطالب | Rafiq Altaalib
+### تطبيق ملحق مقرر تصنيف النبات (1) — جامعة دنقلا
 
-## Getting Started
+<p align="center">
+  <strong>تطبيق تعليمي تفاعلي حديث مبني بإطار عمل Flutter، مصمم خصيصاً لمساعدة طلاب قسم الأحياء بكلية التربية بجامعة دنقلا في مراجعة وحل امتحان ملحق تصنيف النبات (1) بأسلوب تفاعلي متقدم.</strong>
+</p>
 
-This project is a starting point for a Flutter application.
+[![Flutter](https://img.shields.io/badge/Flutter-3.41+-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.11+-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/IbrIx-ibra7im/RafiqAltaalib?style=for-the-badge&color=2E7D32)](https://github.com/IbrIx-ibra7im/RafiqAltaalib/releases)
+[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Windows%20%7C%20iOS%20%7C%20Web-4CAF50?style=for-the-badge)](https://flutter.dev)
 
-A few resources to get you started if this is your first Flutter project:
+</div>
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📌 عن المنهج وورقة الامتحان المعتمدة
+
+تمت صياغة وبناء هذا التطبيق استناداً إلى ورقة الامتحان الرسمية المرفقة:
+* **المؤسسة الأكاديمية:** جامعة دنقلا — كلية التربية – دنقلا.
+* **المقرر الدراسي:** تصنيف النبات ( 1 ).
+* **الفرقة الدراسية:** الفصل الدراسي الخامس — قسم الأحياء.
+* **جلسة الامتحان:** امتحانات الدور الثاني (الملاحق) — دورة ديسمبر 2026م (الفصل الفردي).
+* **أستاذ المقرر:** أ / زحل أزهري عبد اللطيف.
+* **الزمن الرسمي:** 3 ساعات.
+
+---
+
+## ✨ المميزات الرئيسية للتطبيق
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                        🌿 رفيق الطالب - تصنيف النبات                  │
+├───────────────────┬───────────────────┬────────────────────────────────┤
+│ 📖 حلول نموذجية   │ 🎯 اختبار تفاعلي  │ ⏱️ محاكي الامتحان الكامل       │
+│ وشروح تأسيسية     │ وتصحيح ذكي فوري   │ 3 ساعات بمؤقت واقعي            │
+├───────────────────┼───────────────────┼────────────────────────────────┤
+│ 🔄 بطاقات استذكار │ 🔍 بحث لحظي سريع  │ 🚀 نظام تحديثات تلقائي         │
+│ ثلاثية الأبعاد 3D │ في كافة الأسئلة   │ متصل بـ GitHub Releases        │
+└───────────────────┴───────────────────┴────────────────────────────────┘
+```
+
+### 1. 📖 الحلول النموذجية والشروحات الأكاديمية
+* تغطية شاملة لكافة أجزاء الامتحان الأصلية (27 سؤالاً عبر 4 أقسام رئيسية).
+* بطاقات إجابة قابلة للتوسيع والطي (Expandable Cards).
+* تفكيك كل سؤال إلى: **الإجابة النموذجية المعتمدة** + **الشرح والتفسير العلمي التأسيسي** + **النقاط الجوهرية للحفظ السريع**.
+* زر نسخ سريع للسؤال والإجابة إلى الحافظة بنقرة واحدة.
+
+### 2. 🎯 الاختبار التفاعلي الذكي (Quiz System)
+* تدريب تفاعلي فوري على أسئلة الصواب والخطأ، الاختيار من متعدد (MCQs)، وأكمل الفراغات.
+* فحص وتصحيح فوري مع إبراز الإجابة الصحيحة باللون الأخضر وتفسير الخطأ.
+* عداد للنقاط وسلسلة الإجابات الصحيحة المتتالية (Streak 🔥).
+* تقرير نهائي يقيس نسبة التحصيل ومستوى الطالب.
+
+### 3. ⏱️ محاكي الامتحان الكامل (Mock Exam Simulator)
+* محاكاة لجلسة الامتحان الرسمية مع مؤقت تنازلي (3 ساعات أو وضع 45 دقيقة / 15 دقيقة).
+* استعراض الورقة كاملة بتنسيق الامتحان الأصلي وإمكانية الإجابة على كل سؤال.
+* نموذج التقييم الذاتي للدرجات فور تسليم الورقة.
+
+### 4. 🔄 بطاقات الاستذكار الذكية (Flashcards)
+* بطاقات استرجاع سريع بتقنية التقليب ثلاثي الأبعاد (3D Flip Animation).
+* تغطية أهم الشخصيات والمفاهيم (كارلوس لينيوس، جون راي، دي كاندول، ثيوفراستوس، ديوسكوريدس، الميكوريزا، أجزاء شعرة القطن، فوائد شجرة الهشاب، وغيرها).
+* إمكانية خلط البطاقات عشوائياً (Shuffle).
+
+### 5. 🔍 محرك بحث شامل
+* بحث فوري لحظي في نصوص الأسئلة، الإجابات، المصطلحات، والشروحات العلمية.
+
+### 6. 🚀 نظام جلب وفحص التحديثات التلقائي (In-App GitHub Update System)
+* فحص مباشر لأحدث إصدار منشور في **GitHub Releases** عبر GitHub REST API.
+* مقارنة دقيقة للإصدارات باستخدام خوارزمية **Semantic Versioning** (`Major.Minor.Patch`).
+* واجهة عربية جذابة لعرض رقم الإصدار، وسجل التغييرات (Changelog)، مع زر تحميل مباشر للملف التنفيذي (.apk / .exe).
+* خيارات فحص مرنة: فحص تلقائي صامت عند بدء التشغيل + فحص يدوي في شاشة الإعدادات.
+
+---
+
+## 🏗️ الهيكل البرمجي للمشروع (Project Structure)
+
+```bash
+lib/
+├── data/
+│   └── exam_dataset.dart          # بنك بيانات الأسئلة والحلول النموذجية والبطاقات
+├── models/
+│   └── exam_models.dart           # نماذج البيانات (QuestionItem, ExamSection, FlashcardItem)
+├── screens/
+│   ├── about_screen.dart          # شاشة تفاصيل المنهج والجامعة وإعدادات التحديثات
+│   ├── flashcards_screen.dart     # شاشة بطاقات الاستذكار السريع ثلاثية الأبعاد
+│   ├── home_screen.dart           # الشاشة الرئيسية ولوحة التحكم وبوابات الوصول
+│   ├── mock_exam_screen.dart      # شاشة محاكي الامتحان الواقعي بالمؤقت
+│   ├── model_answers_screen.dart  # شاشة استعراض الحلول والشروحات المفصلة
+│   ├── quiz_screen.dart           # شاشة الاختبار التفاعلي الذكي
+│   └── search_screen.dart         # شاشة البحث اللحظي في الأسئلة والمصطلحات
+├── services/
+│   └── update_service.dart        # خدمة فحص ومقارنة التحديثات عبر GitHub Releases
+├── widgets/
+│   └── update_dialog.dart         # النافذة الحوارية لعرض التحديث الجديد وسجل التغييرات
+└── main.dart                      # نقطة انطلاق التطبيق وضبط الثيم والاتجاه العربي RTL
+```
+
+---
+
+## 💻 متطلبات التشغيل والتثبيت (Getting Started)
+
+### المتطلبات الأساسية
+* [Flutter SDK](https://docs.flutter.dev/get-started/install) (الإصدار `^3.41.0` أو أحدث).
+* [Dart SDK](https://dart.dev/get-dart) (الإصدار `^3.11.0` أو أحدث).
+* بيئة تطوير: Android Studio / VS Code.
+
+### خطوات التثبيت والتشغيل المحلي
+
+1. **استنساخ المستودع:**
+   ```bash
+   git clone https://github.com/IbrIx-ibra7im/RafiqAltaalib.git
+   cd RafiqAltaalib
+   ```
+
+2. **تثبيت الحزم والتبعيات:**
+   ```bash
+   flutter pub get
+   ```
+
+3. **التحقق من سلامة الأكواد واجتياز الاختبارات:**
+   ```bash
+   flutter analyze
+   flutter test
+   ```
+
+4. **تشغيل التطبيق:**
+   ```bash
+   flutter run
+   ```
+
+5. **بناء نسخة الإنتاج:**
+   - **نسخة أندرويد (APK):**
+     ```bash
+     flutter build apk --release
+     ```
+   - **نسخة ويندوز (Windows Exe):**
+     ```bash
+     flutter build windows --release
+     ```
+
+---
+
+## 📢 كيفية نشر تحديث جديد عبر GitHub Releases
+
+بفضل نظام التحديث المدمج، يمكنك إطلاق تحديث جديد للمستخدمين مباشرة باتباع الخطوات البسيطة التالية:
+
+1. افتح صفحة [GitHub Releases](https://github.com/IbrIx-ibra7im/RafiqAltaalib/releases).
+2. انقر على **Draft a new release**.
+3. في حقل الـ **Tag version**، أدخل الإصدار الجديد، مثلاً: `v1.1.0`.
+4. أدخل عنوان التحديث (Release title) وملاحظات وسجل التغييرات (Changelog) في مربع الوصف.
+5. في قسم الـ **Assets**، ارفع ملف التطبيق المنتهي (مثل `app-release.apk` أو ملف الويندوز المضغوط).
+6. اضغط على **Publish release**.
+7. سيتعرف التطبيق المثبت لدى جميع الطلاب تلقائياً على التحديث، ويعرض نافذة التحميل وسجل التغييرات فوراً! 🚀
+
+---
+
+## 🧪 الاختبارات والجودة (Testing & CI)
+
+المشروع يخضع لفحص مستمر عبر `flutter analyze` و `flutter test` لضمان:
+- خلو الأكواد بنسبة 100% من الأخطاء والتحذيرات البرمجية.
+- اختبار دقة خوارزمية مقارنة الإصدارات (SemVer).
+- التأكد من سلامة تحميل كافة واجهات التطبيق.
+
+---
+
+## 📜 الترخيص (License)
+
+هذا المشروع مرخص تحت رخصة **[MIT License](LICENSE)** — يحق للجميع استخدامه وتطويره والاستفادة منه للأغراض التعليمية.
+
+---
+
+<div align="center">
+  <sub>صُمم وطُوّر لخدمة طلاب جامعة دنقلا — كلية التربية • 2026م</sub>
+</div>
