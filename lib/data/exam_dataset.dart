@@ -2,13 +2,13 @@ import '../models/exam_models.dart';
 
 class ExamDataset {
   static const ExamMetaData metaData = ExamMetaData(
-    university: 'جامعة دنقلا',
-    college: 'كلية التربية – دنقلا',
-    examSession: 'امتحانات الدور الثاني (الملاحق) - دورة ديسمبر 2026م - الفصل الفردي',
-    semester: 'الفصل الدراسي الخامس أحياء',
-    courseName: 'تصنيف النبات ( 1 )',
+    university: 'رفيق الطالب',
+    college: 'المنصة التعليمية الذكية',
+    examSession: 'بنك الأسئلة والاختبارات التفاعلية',
+    semester: 'المراجعة الشاملة',
+    courseName: 'تصنيف النبات',
     duration: '3 ساعات',
-    instructor: 'أ / زحل أزهري عبد اللطيف',
+    instructor: 'رفيق الطالب',
   );
 
   // 1. السؤال الأول: أ / ضع علامة (✓) أو (x)

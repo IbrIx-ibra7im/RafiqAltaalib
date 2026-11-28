@@ -100,16 +100,16 @@ class _MockExamScreenState extends State<MockExamScreen> {
                 ),
                 child: Column(
                   children: [
-                    Text(
-                      meta.university,
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    const Text(
+                      'رفيق الطالب',
+                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     ),
-                    Text(meta.college, style: TextStyle(color: Colors.grey[700])),
+                    Text('محاكي الامتحان الشامل والتقييم الذاتي', style: TextStyle(color: Colors.grey[700])),
                     const SizedBox(height: 10),
-                    Text(
-                      meta.examSession,
+                    const Text(
+                      'بنك أسئلة وتدريبات مقرر تصنيف النبات',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                      style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
                     ),
                     const Divider(height: 24),
                     Row(
@@ -165,7 +165,7 @@ class _MockExamScreenState extends State<MockExamScreen> {
       appBar: AppBar(
         title: Column(
           children: [
-            const Text('ورقة الامتحان - دنقلا', style: TextStyle(fontSize: 15)),
+            const Text('محاكي الامتحان الكامل - رفيق الطالب', style: TextStyle(fontSize: 15)),
             Text(
               _examSubmitted ? 'نموذج التصحيح والتقييم' : 'الوقت المتبقي: ${_formatTime(_remainingSeconds)}',
               style: TextStyle(

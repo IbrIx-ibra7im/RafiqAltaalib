@@ -12,7 +12,7 @@ class UniMatePlantApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'تصنيف النبات (1) - جامعة دنقلا',
+      title: 'رفيق الطالب - رفيقك الدراسي الذكي',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,

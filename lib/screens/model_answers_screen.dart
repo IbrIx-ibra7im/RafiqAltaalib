@@ -174,8 +174,8 @@ class _ModelAnswersScreenState extends State<ModelAnswersScreen>
     String title;
     String subtitle;
     if (tabIndex == 0) {
-      title = 'الامتحان الكامل - دورة ديسمبر 2026م';
-      subtitle = 'يتضمن جميع الأسئلة الأربعة (صح وخطأ، أكمل، تعاريف، خيارات، ومقالي)';
+      title = 'بنك الأسئلة والحلول النموذجية الشاملة';
+      subtitle = 'يتضمن كافة محاور الأسئلة (صح وخطأ، أكمل، تعاريف، خيارات، وشروحات مقالية)';
     } else {
       final section = ExamDataset.sections[tabIndex - 1];
       title = '${section.title}: ${section.subtitle}';

@@ -50,6 +50,6 @@ void main() {
   testWidgets('UniMate Plant App loads smoke test', (WidgetTester tester) async {
     await tester.pumpWidget(const UniMatePlantApp());
     await tester.pump();
-    expect(find.text('ملحق تصنيف النبات (1)'), findsOneWidget);
+    expect(find.text('رفيق الطالب'), findsWidgets);
   });
 }

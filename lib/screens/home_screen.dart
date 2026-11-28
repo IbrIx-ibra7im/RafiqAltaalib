@@ -63,7 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'ملحق تصنيف النبات (1)',
+          'رفيق الطالب',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
@@ -96,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.info_outline),
-            tooltip: 'عن الامتحان والمقرر والتحديثات',
+            tooltip: 'عن تطبيق رفيق الطالب والتحديثات',
             onPressed: () {
               Navigator.push(
                 context,
@@ -211,16 +211,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _buildHeaderTag(Icons.school, meta.courseName),
-                      _buildHeaderTag(Icons.timer_outlined, 'الزمن: ${meta.duration}'),
+                      _buildHeaderTag(Icons.school, 'تصنيف النبات'),
+                      _buildHeaderTag(Icons.timer_outlined, 'الزمن: 3 ساعات'),
                     ],
                   ),
                   const SizedBox(height: 8),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _buildHeaderTag(Icons.person_outline, meta.instructor),
-                      _buildHeaderTag(Icons.event_note, 'دورة ديسمبر 2026م'),
+                      _buildHeaderTag(Icons.verified, 'حلول نموذجية وشروح'),
+                      _buildHeaderTag(Icons.quiz_outlined, 'اختبارات تفاعلية'),
                     ],
                   ),
                 ],
@@ -272,8 +272,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
             _buildActionTile(
               context,
-              title: 'الحلول النموذجية الكاملة للملحق',
-              subtitle: 'استعراض ورقة الامتحان كاملة بجميع أجزائها مع إجابات نموذجية وتفسيرات علمية عميقة.',
+              title: 'الحلول النموذجية والشروحات التأسيسية',
+              subtitle: 'استعراض بنك الأسئلة كاملاً بجميع أجزائه مع إجابات نموذجية وتفسيرات علمية عميقة.',
               icon: Icons.menu_book,
               color: const Color(0xFF1B5E20),
               badge: 'شامل ومفصل',
@@ -340,7 +340,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             // Exam Sections Grid / List
             const Text(
-              'أقسام ورقة الامتحان المباشرة',
+              'أقسام بنك الأسئلة والمراجعة',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,

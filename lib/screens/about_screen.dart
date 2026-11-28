@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import '../data/exam_dataset.dart';
 import '../services/update_service.dart';
 import '../widgets/update_dialog.dart';
 
@@ -99,11 +98,9 @@ class _AboutScreenState extends State<AboutScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final meta = ExamDataset.metaData;
-
     return Scaffold(
       appBar: AppBar(
-        title: const Text('عن الامتحان والمقرر'),
+        title: const Text('عن تطبيق رفيق الطالب'),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -112,7 +109,7 @@ class _AboutScreenState extends State<AboutScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // University Badge Card
+            // App Branding Badge Card
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
@@ -130,33 +127,22 @@ class _AboutScreenState extends State<AboutScreen> {
                   ),
                 ],
               ),
-              child: Column(
+              child: const Column(
                 children: [
-                  const Icon(Icons.account_balance, size: 48, color: Colors.white),
-                  const SizedBox(height: 12),
+                  Icon(Icons.school, size: 48, color: Colors.white),
+                  SizedBox(height: 12),
                   Text(
-                    meta.university,
-                    style: const TextStyle(
+                    'رفيق الطالب | Rafiq Altaalib',
+                    style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
                   ),
+                  SizedBox(height: 4),
                   Text(
-                    meta.college,
-                    style: const TextStyle(fontSize: 14, color: Colors.white70),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      meta.semester,
-                      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600),
-                    ),
+                    'رفيقك الدراسي الذكي للتعلم والمراجعة التفاعلية',
+                    style: TextStyle(fontSize: 13, color: Colors.white70),
                   ),
                 ],
               ),
@@ -164,17 +150,16 @@ class _AboutScreenState extends State<AboutScreen> {
 
             const SizedBox(height: 20),
 
-            // Official Course Info Card
+            // About Rafiq Altaalib Card
             _buildSectionCard(
-              title: 'بيانات ورقة الامتحان الرسمية',
-              icon: Icons.description,
+              title: 'عن تطبيق رفيق الطالب',
+              icon: Icons.info_outline,
               children: [
-                _buildInfoRow('المقرر الدراسي:', meta.courseName),
-                _buildInfoRow('أستاذ المقرر:', meta.instructor),
-                _buildInfoRow('جلسة الامتحان:', meta.examSession),
-                _buildInfoRow('الزمن المخصص:', meta.duration),
-                _buildInfoRow('عدد صفحات الامتحان:', '4 صفحات'),
-                _buildInfoRow('مجموع الأسئلة:', '4 أسئلة رئيسية تضم 27 سؤالاً فرعياً'),
+                _buildInfoRow('اسم التطبيق:', 'رفيق الطالب (Rafiq Altaalib)'),
+                _buildInfoRow('المجال التعليمي:', 'مراجعة المناهج والعلوم الحيوية والنباتية'),
+                _buildInfoRow('نوع المحتوى:', 'شروحات أكاديمية، بنك أسئلة، واختبارات تفاعلية'),
+                _buildInfoRow('طريقة التقييم:', 'تصحيح آلي فوري ومحاكي امتحانات بمؤقت زمني'),
+                _buildInfoRow('الهدف:', 'تمكين الطلاب من الفهم والتفوق بأسلوب حديث وممتع'),
               ],
             ),
 
