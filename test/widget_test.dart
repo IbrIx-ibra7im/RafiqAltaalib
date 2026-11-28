@@ -47,9 +47,10 @@ void main() {
     );
   });
 
-  testWidgets('UniMate Plant App loads smoke test', (WidgetTester tester) async {
-    await tester.pumpWidget(const UniMatePlantApp());
+  testWidgets('Zaaker App loads smoke test', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'is_logged_in': false});
+    await tester.pumpWidget(const ZaakerApp());
     await tester.pump();
-    expect(find.text('رفيق الطالب'), findsWidgets);
+    expect(find.text('ذاكر'), findsWidgets);
   });
 }

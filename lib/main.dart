@@ -1,63 +1,98 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'theme/app_theme.dart';
+import 'screens/login_screen.dart';
 import 'screens/home_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const UniMatePlantApp());
+  runApp(const ZaakerApp());
 }
 
-class UniMatePlantApp extends StatelessWidget {
-  const UniMatePlantApp({super.key});
+class ZaakerApp extends StatelessWidget {
+  const ZaakerApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'رفيق الطالب - رفيقك الدراسي الذكي',
+      title: 'ذاكر - رفيقك في رحلة المذاكرة',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1B5E20),
-          primary: const Color(0xFF1B5E20),
-          secondary: const Color(0xFF2E7D32),
-          tertiary: const Color(0xFF81C784),
-          surface: const Color(0xFFF9FBF9),
-          brightness: Brightness.light,
-        ),
-        scaffoldBackgroundColor: const Color(0xFFF7FAF7),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF1B5E20),
-          foregroundColor: Colors.white,
-          elevation: 2,
-          centerTitle: true,
-          titleTextStyle: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
-        ),
-        cardTheme: CardThemeData(
-          color: Colors.white,
-          elevation: 1.5,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-        ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF1B5E20),
-            foregroundColor: Colors.white,
-            elevation: 1,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
+      theme: AppTheme.themeData,
+      home: const AuthChecker(),
+    );
+  }
+}
+
+/// التحقق من حالة تسجيل الدخول وتوجيه المستخدم
+class AuthChecker extends StatefulWidget {
+  const AuthChecker({super.key});
+
+  @override
+  State<AuthChecker> createState() => _AuthCheckerState();
+}
+
+class _AuthCheckerState extends State<AuthChecker> {
+  bool _isLoading = true;
+  bool _isLoggedIn = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkAuth();
+  }
+
+  Future<void> _checkAuth() async {
+    final prefs = await SharedPreferences.getInstance();
+    final loggedIn = prefs.getBool('is_logged_in') ?? false;
+    if (!mounted) return;
+    setState(() {
+      _isLoggedIn = loggedIn;
+      _isLoading = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_isLoading) {
+      return Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
+          backgroundColor: AppTheme.primaryMaroon,
+          body: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: const [
+                Icon(Icons.school_rounded, color: Colors.white, size: 70),
+                SizedBox(height: 16),
+                Text(
+                  'ذاكر',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 36,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  'رفيقك في رحلة المذاكرة',
+                  style: TextStyle(
+                    color: Color(0xFFF3D5D7),
+                    fontSize: 16,
+                  ),
+                ),
+                SizedBox(height: 30),
+                CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5),
+              ],
             ),
           ),
         ),
-      ),
-      home: const Directionality(
-        textDirection: TextDirection.rtl,
-        child: HomeScreen(),
-      ),
+      );
+    }
+
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: _isLoggedIn ? const HomeScreen() : const LoginScreen(),
     );
   }
 }
