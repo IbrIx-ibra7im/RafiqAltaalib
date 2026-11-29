@@ -177,7 +177,7 @@ class _SchoolBagScreenState extends State<SchoolBagScreen> {
                       value: progress,
                       minHeight: 10,
                       color: AppTheme.primaryMaroon,
-                      backgroundColor: const Color(0xFFFFD5D7),
+                      backgroundColor: const Color(0xFFBBDEFB),
                     ),
                   ),
                 ],

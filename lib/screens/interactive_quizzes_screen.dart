@@ -147,7 +147,7 @@ class InteractiveQuizzesScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: const [
                   Text(
-                    'اختبارات ذاكر التجريبية',
+                    'اختبارات رفيق الطالب التجريبية',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 18,
@@ -156,9 +156,9 @@ class InteractiveQuizzesScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'اختبار تطبيق ذاكر التجريبي السنوي',
+                    'اختبار تطبيق رفيق الطالب التجريبي السنوي',
                     style: TextStyle(
-                      color: Color(0xFFF0E0E2),
+                      color: Color(0xFFE3F2FD),
                       fontSize: 13.5,
                       height: 1.45,
                     ),

@@ -60,7 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _isLoading = true);
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('is_logged_in', true);
-    await prefs.setString('user_email', 'guest@zaaker.app');
+    await prefs.setString('user_email', 'guest@rafiq.app');
     await prefs.setString('user_name', 'طالب زائر');
 
     if (!mounted) return;
@@ -82,7 +82,7 @@ class _LoginScreenState extends State<LoginScreen> {
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text(
-          'تسجيل حساب جديد في ذاكر',
+          'تسجيل حساب جديد في رفيق الطالب',
           textAlign: TextAlign.center,
           style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.primaryMaroon),
         ),
@@ -223,7 +223,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             const SizedBox(height: 18),
             const Text(
-              'دليل التسجيل في منصة ذاكر',
+              'دليل التسجيل في منصة رفيق الطالب',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -279,11 +279,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Icon(Icons.person, color: Colors.white),
               ),
               title: const Text('حساب الطالب الأساسي', style: TextStyle(fontWeight: FontWeight.bold)),
-              subtitle: const Text('student@zaaker.app'),
+              subtitle: const Text('student@rafiq.app'),
               trailing: const Icon(Icons.check_circle, color: AppTheme.primaryMaroon),
               onTap: () {
                 Navigator.pop(ctx);
-                _emailController.text = 'student@zaaker.app';
+                _emailController.text = 'student@rafiq.app';
                 _passwordController.text = '123456';
               },
             ),
@@ -294,7 +294,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: const Icon(Icons.person_outline, color: AppTheme.textDark),
               ),
               title: const Text('طالب زائر / تجريبي'),
-              subtitle: const Text('guest@zaaker.app'),
+              subtitle: const Text('guest@rafiq.app'),
               onTap: () {
                 Navigator.pop(ctx);
                 _handleGuestLogin();
@@ -342,9 +342,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 16),
                 // اسم التطبيق
                 const Text(
-                  'ذاكر',
+                  'رفيق الطالب',
                   style: TextStyle(
-                    fontSize: 34,
+                    fontSize: 32,
                     fontWeight: FontWeight.w900,
                     color: AppTheme.primaryMaroon,
                     letterSpacing: 0.5,
@@ -353,10 +353,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 4),
                 // شعار التطبيق
                 const Text(
-                  'رفيقك في رحلة المذاكرة',
+                  'رفيقك الدراسي الذكي',
                   style: TextStyle(
                     fontSize: 16,
-                    color: Color(0xFF757575),
+                    color: Color(0xFF627D98),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -480,7 +480,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   height: 48,
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFFF9F9),
+                      backgroundColor: const Color(0xFFF0F7FF),
                       foregroundColor: AppTheme.primaryMaroon,
                       side: const BorderSide(color: AppTheme.primaryMaroon, width: 1.4),
                       shape: RoundedRectangleBorder(
@@ -503,7 +503,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   height: 48,
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFFF9F9),
+                      backgroundColor: const Color(0xFFF0F7FF),
                       foregroundColor: AppTheme.primaryMaroon,
                       side: const BorderSide(color: AppTheme.primaryMaroon, width: 1.4),
                       shape: RoundedRectangleBorder(

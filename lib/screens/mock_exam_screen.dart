@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'package:flutter/material.dart';
 import '../data/exam_dataset.dart';
 import '../models/exam_models.dart';
@@ -269,7 +269,7 @@ class _MockExamScreenState extends State<MockExamScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF1B5E20),
+                              color: const Color(0xFF1565C0),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
@@ -307,7 +307,7 @@ class _MockExamScreenState extends State<MockExamScreen> {
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
-                  color: Color(0xFF1B5E20),
+                  color: Color(0xFF1565C0),
                 ),
               ),
               const Spacer(),
@@ -431,13 +431,13 @@ class _MockExamScreenState extends State<MockExamScreen> {
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
-                      color: Color(0xFF1B5E20),
+                      color: Color(0xFF1565C0),
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     q.modelAnswer,
-                    style: const TextStyle(fontSize: 13, height: 1.4, color: Color(0xFF1B5E20)),
+                    style: const TextStyle(fontSize: 13, height: 1.4, color: Color(0xFF1565C0)),
                   ),
                 ],
               ),
@@ -459,14 +459,14 @@ class _MockExamScreenState extends State<MockExamScreen> {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: const Color(0xFF1B5E20).withValues(alpha: 0.1),
-          child: Icon(icon, color: const Color(0xFF1B5E20)),
+          backgroundColor: const Color(0xFF1565C0).withValues(alpha: 0.1),
+          child: Icon(icon, color: const Color(0xFF1565C0)),
         ),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
         subtitle: Text(subtitle, style: const TextStyle(fontSize: 12)),
         trailing: ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF1B5E20),
+            backgroundColor: const Color(0xFF1565C0),
             foregroundColor: Colors.white,
           ),
           onPressed: () => _startExam(minutes),

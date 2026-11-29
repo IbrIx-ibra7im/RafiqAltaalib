@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/update_service.dart';
@@ -53,7 +53,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: const Color(0xFF1B5E20),
+          backgroundColor: const Color(0xFF1565C0),
           behavior: SnackBarBehavior.floating,
           content: Row(
             children: [
@@ -94,7 +94,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Container(
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)],
+                colors: [Color(0xFF1565C0), Color(0xFF0D47A1)],
                 begin: Alignment.topRight,
                 end: Alignment.bottomLeft,
               ),
@@ -181,11 +181,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildCardGroup([
             SwitchListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              secondary: const Icon(Icons.autorenew, color: Color(0xFF1B5E20)),
+              secondary: const Icon(Icons.autorenew, color: Color(0xFF1565C0)),
               title: const Text('فحص التحديثات تلقائياً', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
               subtitle: const Text('التحقق بهدوء في الخلفية وإعلامك عند توفر إصدار جديد.', style: TextStyle(fontSize: 12)),
               value: _autoCheckUpdates,
-              activeTrackColor: const Color(0xFF1B5E20),
+              activeTrackColor: const Color(0xFF1565C0),
               onChanged: (val) async {
                 setState(() => _autoCheckUpdates = val);
                 await UpdateService.setAutoCheckEnabled(val);
@@ -197,9 +197,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ? const SizedBox(
                       width: 20,
                       height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF1B5E20)),
+                      child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF1565C0)),
                     )
-                  : const Icon(Icons.system_update_alt, color: Color(0xFF1B5E20)),
+                  : const Icon(Icons.system_update_alt, color: Color(0xFF1565C0)),
               title: const Text('البحث عن تحديثات الآن', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
               subtitle: Text('الإصدار الحالي مثبت: v$_appVersion', style: const TextStyle(fontSize: 12)),
               trailing: const Icon(Icons.arrow_forward_ios, size: 14),
@@ -226,7 +226,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildSectionHeader('عن التطبيق'),
           _buildCardGroup([
             ListTile(
-              leading: const Icon(Icons.info_outline, color: Color(0xFF2E7D32)),
+              leading: const Icon(Icons.info_outline, color: Color(0xFF0D47A1)),
               title: const Text('نبذة عن رفيق الطالب', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
               subtitle: const Text('الرؤية والرسالة والأهداف التعليمية للمنصة.', style: TextStyle(fontSize: 12)),
               trailing: const Icon(Icons.arrow_forward_ios, size: 14),
@@ -258,7 +258,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       padding: const EdgeInsets.only(bottom: 8.0, right: 4),
       child: Text(
         title,
-        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF1B5E20)),
+        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF1565C0)),
       ),
     );
   }

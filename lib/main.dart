@@ -6,16 +6,16 @@ import 'screens/home_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ZaakerApp());
+  runApp(const RafiqApp());
 }
 
-class ZaakerApp extends StatelessWidget {
-  const ZaakerApp({super.key});
+class RafiqApp extends StatelessWidget {
+  const RafiqApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'ذاكر - رفيقك في رحلة المذاكرة',
+      title: 'رفيق الطالب - رفيقك الدراسي الذكي',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.themeData,
       home: const AuthChecker(),
@@ -57,7 +57,7 @@ class _AuthCheckerState extends State<AuthChecker> {
       return Directionality(
         textDirection: TextDirection.rtl,
         child: Scaffold(
-          backgroundColor: AppTheme.primaryMaroon,
+          backgroundColor: AppTheme.primaryBlue,
           body: Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -65,19 +65,19 @@ class _AuthCheckerState extends State<AuthChecker> {
                 Icon(Icons.school_rounded, color: Colors.white, size: 70),
                 SizedBox(height: 16),
                 Text(
-                  'ذاكر',
+                  'رفيق الطالب',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 36,
+                    fontSize: 34,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0.5,
                   ),
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'رفيقك في رحلة المذاكرة',
+                  'رفيقك الدراسي الذكي',
                   style: TextStyle(
-                    color: Color(0xFFF3D5D7),
+                    color: Color(0xFFE3F2FD),
                     fontSize: 16,
                   ),
                 ),

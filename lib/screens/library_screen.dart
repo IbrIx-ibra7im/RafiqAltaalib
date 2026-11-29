@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../data/exam_dataset.dart';
@@ -67,7 +67,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              backgroundColor: const Color(0xFF1B5E20),
+              backgroundColor: const Color(0xFF1565C0),
               behavior: SnackBarBehavior.floating,
               content: Row(
                 children: [
@@ -134,7 +134,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               icon: const Icon(Icons.open_in_browser, size: 18),
               label: const Text('فتح في المستعرض'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF1B5E20),
+                backgroundColor: const Color(0xFF1565C0),
                 foregroundColor: Colors.white,
               ),
               onPressed: () {
@@ -176,7 +176,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFF1B5E20).withValues(alpha: 0.08),
+              color: const Color(0xFF1565C0).withValues(alpha: 0.08),
               border: Border(bottom: BorderSide(color: Colors.green.withValues(alpha: 0.2))),
             ),
             child: Row(
@@ -190,7 +190,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1B5E20),
+                          color: Color(0xFF1565C0),
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -206,7 +206,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   icon: const Icon(Icons.add, size: 18),
                   label: const Text('رفع PDF'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF1B5E20),
+                    backgroundColor: const Color(0xFF1565C0),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -225,7 +225,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               onChanged: (val) => setState(() => _searchQuery = val.trim()),
               decoration: InputDecoration(
                 hintText: 'ابحث في الكتب والمذكرات والملفات المرفوعة...',
-                prefixIcon: const Icon(Icons.search, color: Color(0xFF1B5E20)),
+                prefixIcon: const Icon(Icons.search, color: Color(0xFF1565C0)),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.clear),
@@ -259,7 +259,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     label: Text(cat),
                     selected: isSelected,
                     onSelected: (_) => setState(() => _selectedCategory = cat),
-                    selectedColor: const Color(0xFF1B5E20),
+                    selectedColor: const Color(0xFF1565C0),
                     labelStyle: TextStyle(
                       color: isSelected ? Colors.white : Colors.black87,
                       fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
@@ -340,7 +340,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                     decoration: BoxDecoration(
                                       color: isUploaded
                                           ? Colors.blue.shade50
-                                          : const Color(0xFF1B5E20).withValues(alpha: 0.1),
+                                          : const Color(0xFF1565C0).withValues(alpha: 0.1),
                                       borderRadius: BorderRadius.circular(6),
                                     ),
                                     child: Text(
@@ -348,7 +348,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                       style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.bold,
-                                        color: isUploaded ? Colors.blue.shade900 : const Color(0xFF1B5E20),
+                                        color: isUploaded ? Colors.blue.shade900 : const Color(0xFF1565C0),
                                       ),
                                     ),
                                   ),
@@ -365,7 +365,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               IconButton(
-                                icon: const Icon(Icons.remove_red_eye_outlined, color: Color(0xFF1B5E20)),
+                                icon: const Icon(Icons.remove_red_eye_outlined, color: Color(0xFF1565C0)),
                                 tooltip: 'عرض المستند',
                                 onPressed: () => _openPdfDocument(doc),
                               ),

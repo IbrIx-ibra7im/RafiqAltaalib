@@ -22,8 +22,8 @@ class AppDrawer extends StatefulWidget {
 }
 
 class _AppDrawerState extends State<AppDrawer> {
-  String _userName = 'طالب ذاكر';
-  String _userEmail = 'student@zaaker.app';
+  String _userName = 'طالب العلم';
+  String _userEmail = 'student@rafiq.app';
 
   @override
   void initState() {
@@ -34,8 +34,8 @@ class _AppDrawerState extends State<AppDrawer> {
   Future<void> _loadUserInfo() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
-      _userName = prefs.getString('user_name') ?? 'طالب ذاكر';
-      _userEmail = prefs.getString('user_email') ?? 'student@zaaker.app';
+      _userName = prefs.getString('user_name') ?? 'طالب العلم';
+      _userEmail = prefs.getString('user_email') ?? 'student@rafiq.app';
     });
   }
 
@@ -145,7 +145,7 @@ class _AppDrawerState extends State<AppDrawer> {
                 children: [
                   _drawerItem(
                     icon: Icons.home_rounded,
-                    title: 'الرئيسية (ذاكر)',
+                    title: 'الرئيسية (رفيق الطالب)',
                     onTap: () {
                       Navigator.pop(context);
                       Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const HomeScreen()));

@@ -53,7 +53,7 @@ class _LessonsSummariesScreenState extends State<LessonsSummariesScreen> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(28),
           ),
-          backgroundColor: const Color(0xFFFFF6F6),
+          backgroundColor: const Color(0xFFF4F8FD),
           insetPadding: const EdgeInsets.symmetric(horizontal: 32),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 26.0),
@@ -158,7 +158,7 @@ class _LessonsSummariesScreenState extends State<LessonsSummariesScreen> {
                   const SizedBox(height: 16),
                   const LinearProgressIndicator(
                     color: AppTheme.primaryMaroon,
-                    backgroundColor: Color(0xFFFFD5D7),
+                    backgroundColor: Color(0xFFBBDEFB),
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -278,7 +278,7 @@ class _LessonsSummariesScreenState extends State<LessonsSummariesScreen> {
                             Text(
                               'قم بمراجعة أهم ملخصات الدروس والامتحانات النهائية.',
                               style: TextStyle(
-                                color: Color(0xFFF0E0E2),
+                                color: Color(0xFFE3F2FD),
                                 fontSize: 13.5,
                                 height: 1.45,
                               ),
@@ -356,7 +356,7 @@ class _LessonsSummariesScreenState extends State<LessonsSummariesScreen> {
                               left: 8,
                               child: Icon(
                                 Icons.check_circle_rounded,
-                                color: Color(0xFF2E7D32),
+                                color: Color(0xFF0D47A1),
                                 size: 18,
                               ),
                             ),

@@ -1,4 +1,4 @@
-import 'dart:math';
+﻿import 'dart:math';
 import 'package:flutter/material.dart';
 import '../data/exam_dataset.dart';
 import '../models/exam_models.dart';
@@ -266,7 +266,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFF2E7D32), width: 2),
+        border: Border.all(color: const Color(0xFF0D47A1), width: 2),
         boxShadow: [
           BoxShadow(
             color: Colors.green.withValues(alpha: 0.15),
@@ -282,7 +282,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
           children: [
             Row(
               children: [
-                const Icon(Icons.check_circle, color: Color(0xFF2E7D32)),
+                const Icon(Icons.check_circle, color: Color(0xFF0D47A1)),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -290,7 +290,7 @@ class _FlashcardsScreenState extends State<FlashcardsScreen> {
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1B5E20),
+                      color: Color(0xFF1565C0),
                     ),
                   ),
                 ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../services/update_service.dart';
 import '../widgets/update_dialog.dart';
@@ -57,7 +57,7 @@ class _AboutScreenState extends State<AboutScreen> {
     } else if (result.status == UpdateStatus.upToDate) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: const Color(0xFF1B5E20),
+          backgroundColor: const Color(0xFF1565C0),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           content: Row(
@@ -114,7 +114,7 @@ class _AboutScreenState extends State<AboutScreen> {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)],
+                  colors: [Color(0xFF1565C0), Color(0xFF0D47A1)],
                   begin: Alignment.topRight,
                   end: Alignment.bottomLeft,
                 ),
@@ -184,7 +184,7 @@ class _AboutScreenState extends State<AboutScreen> {
                     style: TextStyle(fontSize: 11),
                   ),
                   value: _autoCheckUpdates,
-                  activeTrackColor: const Color(0xFF1B5E20),
+                  activeTrackColor: const Color(0xFF1565C0),
                   onChanged: (val) async {
                     setState(() {
                       _autoCheckUpdates = val;
@@ -208,7 +208,7 @@ class _AboutScreenState extends State<AboutScreen> {
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1B5E20),
+                      backgroundColor: const Color(0xFF1565C0),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -223,8 +223,8 @@ class _AboutScreenState extends State<AboutScreen> {
                     icon: const Icon(Icons.download_for_offline, size: 18),
                     label: const Text('تحميل نسخة APK الرسمية (v1.0.1)'),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF1B5E20),
-                      side: const BorderSide(color: Color(0xFF1B5E20)),
+                      foregroundColor: const Color(0xFF1565C0),
+                      side: const BorderSide(color: Color(0xFF1565C0)),
                       padding: const EdgeInsets.symmetric(vertical: 11),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
@@ -296,14 +296,14 @@ class _AboutScreenState extends State<AboutScreen> {
         children: [
           Row(
             children: [
-              Icon(icon, color: const Color(0xFF1B5E20), size: 22),
+              Icon(icon, color: const Color(0xFF1565C0), size: 22),
               const SizedBox(width: 8),
               Text(
                 title,
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1B5E20),
+                  color: Color(0xFF1565C0),
                 ),
               ),
             ],

@@ -47,10 +47,10 @@ void main() {
     );
   });
 
-  testWidgets('Zaaker App loads smoke test', (WidgetTester tester) async {
+  testWidgets('Rafiq App loads smoke test', (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({'is_logged_in': false});
-    await tester.pumpWidget(const ZaakerApp());
+    await tester.pumpWidget(const RafiqApp());
     await tester.pump();
-    expect(find.text('ذاكر'), findsWidgets);
+    expect(find.text('رفيق الطالب'), findsWidgets);
   });
 }

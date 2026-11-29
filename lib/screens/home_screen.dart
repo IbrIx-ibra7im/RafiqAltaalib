@@ -114,7 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
         endDrawer: const AppDrawer(),
         appBar: AppBar(
           title: const Text(
-            'ذاكر',
+            'رفيق الطالب',
             style: TextStyle(fontWeight: FontWeight.w900, fontSize: 22, letterSpacing: 0.3),
           ),
           centerTitle: true,
@@ -412,9 +412,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     decoration: BoxDecoration(
-                      color: AppTheme.softRedTint,
+                      color: AppTheme.softBlueTint,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: const Color(0xFFFFD5D7), width: 1),
+                      border: Border.all(color: AppTheme.softBlueBorder, width: 1),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,

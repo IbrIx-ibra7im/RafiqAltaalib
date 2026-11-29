@@ -34,7 +34,7 @@ class _StudentPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paintDark = Paint()
-      ..color = const Color(0xFF1F1F1F)
+      ..color = const Color(0xFF0D47A1)
       ..style = PaintingStyle.fill
       ..isAntiAlias = true;
 
@@ -44,7 +44,7 @@ class _StudentPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     final paintStroke = Paint()
-      ..color = const Color(0xFF1F1F1F)
+      ..color = const Color(0xFF0D47A1)
       ..style = PaintingStyle.stroke
       ..strokeWidth = size.width * 0.03
       ..isAntiAlias = true;

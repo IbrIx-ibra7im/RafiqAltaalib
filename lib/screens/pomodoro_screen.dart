@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'package:flutter/material.dart';
 
 class PomodoroScreen extends StatefulWidget {
@@ -83,7 +83,7 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
             Icon(
               _selectedMode == 0 ? Icons.check_circle : Icons.alarm,
               size: 50,
-              color: const Color(0xFF1B5E20),
+              color: const Color(0xFF1565C0),
             ),
             const SizedBox(height: 12),
             Text(
@@ -98,7 +98,7 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
         actions: [
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF1B5E20),
+              backgroundColor: const Color(0xFF1565C0),
               foregroundColor: Colors.white,
             ),
             onPressed: () {
@@ -152,7 +152,7 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         decoration: BoxDecoration(
-                          color: isSelected ? const Color(0xFF1B5E20) : Colors.transparent,
+                          color: isSelected ? const Color(0xFF1565C0) : Colors.transparent,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -187,7 +187,7 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
                       value: progress,
                       strokeWidth: 10,
                       backgroundColor: Colors.green.shade100,
-                      valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF1B5E20)),
+                      valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF1565C0)),
                     ),
                   ),
                   Column(
@@ -198,7 +198,7 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
                         style: const TextStyle(
                           fontSize: 44,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1B5E20),
+                          color: Color(0xFF1565C0),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -236,7 +236,7 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF1B5E20),
+                    backgroundColor: const Color(0xFF1565C0),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -278,7 +278,7 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1B5E20),
+                          color: Color(0xFF1565C0),
                         ),
                       ),
                     ],

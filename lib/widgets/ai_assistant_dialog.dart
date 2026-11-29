@@ -23,7 +23,7 @@ class _AiAssistantDialogState extends State<AiAssistantDialog> {
   final List<Map<String, dynamic>> _messages = [
     {
       'isUser': false,
-      'text': 'أهلاً بك يا بطل! أنا "مساعد ذاكر الذكي" 🤖. كيف يمكنني مساعدتك في دراستك اليوم؟ يمكنك سؤالي عن شرح أي مفهوم، تلخيص درس، أو توليد أسئلة اختبارية سريعة!',
+      'text': 'أهلاً بك يا بطل! أنا "مساعد رفيق الطالب الذكي" 🤖. كيف يمكنني مساعدتك في دراستك اليوم؟ يمكنك سؤالي عن شرح أي مفهوم، تلخيص درس، أو توليد أسئلة اختبارية سريعة!',
       'time': 'الآن',
     }
   ];
@@ -69,7 +69,7 @@ class _AiAssistantDialogState extends State<AiAssistantDialog> {
       } else if (lower.contains('صواب') || lower.contains('خطأ')) {
         reply = 'في أسئلة الصواب والخطأ، انتبه للكلمات القطعية مثل (دائماً، أبداً، فقط، جميع) فغالباً ما تشير إلى خطأ في العبارة، بينما الكلمات المرنة مثل (غالباً، قد، في بعض الأحيان) تشير إلى عبارة صحيحة!';
       } else {
-        reply = 'سؤال ممتاز! في تطبيق ذاكر تجد كل الملخصات مصنفة بوحدات دقيقة وبنك أسئلة شامل يغطي هذا المفهوم. استمر في التدرب عبر الاختبارات التفاعلية وستلاحظ تقدماً كبيراً في درجاتك بإذن الله!';
+        reply = 'سؤال ممتاز! في تطبيق رفيق الطالب تجد كل الملخصات مصنفة بوحدات دقيقة وبنك أسئلة شامل يغطي هذا المفهوم. استمر في التدرب عبر الاختبارات التفاعلية وستلاحظ تقدماً كبيراً في درجاتك بإذن الله!';
       }
 
       setState(() {
@@ -130,7 +130,7 @@ class _AiAssistantDialogState extends State<AiAssistantDialog> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: const [
                         Text(
-                          'المساعد الذكي (ذاكر AI)',
+                          'المساعد الذكي (رفيق الطالب AI)',
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 16,
@@ -139,7 +139,7 @@ class _AiAssistantDialogState extends State<AiAssistantDialog> {
                         ),
                         Text(
                           'جاهز لمساعدتك في المذاكرة وتلخيص الدروس',
-                          style: TextStyle(color: Color(0xFFF3D5D7), fontSize: 12),
+                          style: TextStyle(color: Color(0xFFE3F2FD), fontSize: 12),
                         ),
                       ],
                     ),
@@ -205,8 +205,8 @@ class _AiAssistantDialogState extends State<AiAssistantDialog> {
                     padding: const EdgeInsets.only(left: 8.0),
                     child: ActionChip(
                       label: Text(prompt, style: const TextStyle(fontSize: 12)),
-                      backgroundColor: const Color(0xFFFFF0F1),
-                      side: const BorderSide(color: Color(0xFFFFD5D8)),
+                      backgroundColor: const Color(0xFFEBF3FB),
+                      side: const BorderSide(color: Color(0xFFC7DEFA)),
                       onPressed: () => _sendMessage(prompt),
                     ),
                   );

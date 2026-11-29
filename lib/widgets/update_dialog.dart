@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../services/update_service.dart';
 
 /// نافذة حوارية احترافية بتصميم عصري (RTL) لعرض تفاصيل التحديث الجديد
@@ -48,7 +48,7 @@ class UpdateDialog extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFF1B5E20), Color(0xFF2E7D32), Color(0xFF388E3C)],
+                  colors: [Color(0xFF1565C0), Color(0xFF0D47A1), Color(0xFF1E88E5)],
                   begin: Alignment.topRight,
                   end: Alignment.bottomLeft,
                 ),
@@ -157,7 +157,7 @@ class UpdateDialog extends StatelessWidget {
                                 children: [
                                   const Text(
                                     'الإصدار الجديد',
-                                    style: TextStyle(fontSize: 11, color: Color(0xFF2E7D32), fontWeight: FontWeight.w600),
+                                    style: TextStyle(fontSize: 11, color: Color(0xFF0D47A1), fontWeight: FontWeight.w600),
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
@@ -165,7 +165,7 @@ class UpdateDialog extends StatelessWidget {
                                     style: const TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF1B5E20),
+                                      color: Color(0xFF1565C0),
                                     ),
                                   ),
                                 ],
@@ -181,14 +181,14 @@ class UpdateDialog extends StatelessWidget {
                     // 3. صندوق ملاحظات الإصدار (What's New Container)
                     Row(
                       children: [
-                        const Icon(Icons.new_releases_outlined, size: 18, color: Color(0xFF1B5E20)),
+                        const Icon(Icons.new_releases_outlined, size: 18, color: Color(0xFF1565C0)),
                         const SizedBox(width: 6),
                         const Text(
                           'ما الجديد في هذا الإصدار:',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF1B5E20),
+                            color: Color(0xFF1565C0),
                           ),
                         ),
                         const Spacer(),
@@ -244,7 +244,7 @@ class UpdateDialog extends StatelessWidget {
                       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1B5E20),
+                      backgroundColor: const Color(0xFF1565C0),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 13),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -265,7 +265,7 @@ class UpdateDialog extends StatelessWidget {
                           icon: const Icon(Icons.open_in_new, size: 16),
                           label: const Text('صفحة الإصدار'),
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: const Color(0xFF2E7D32),
+                            foregroundColor: const Color(0xFF0D47A1),
                             side: BorderSide(color: Colors.green.shade300),
                             padding: const EdgeInsets.symmetric(vertical: 10),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

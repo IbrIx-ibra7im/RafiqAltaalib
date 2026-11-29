@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../data/exam_dataset.dart';
 import '../models/exam_models.dart';
 
@@ -273,7 +273,7 @@ class _QuizScreenState extends State<QuizScreen> {
                           child: Text(
                             'النقاط: $_score',
                             style: const TextStyle(
-                              color: Color(0xFF1B5E20),
+                              color: Color(0xFF1565C0),
                               fontWeight: FontWeight.bold,
                               fontSize: 12,
                             ),
@@ -290,7 +290,7 @@ class _QuizScreenState extends State<QuizScreen> {
                     value: progress,
                     minHeight: 6,
                     backgroundColor: Colors.grey[300],
-                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF2E7D32)),
+                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF0D47A1)),
                   ),
                 ),
               ],
@@ -311,13 +311,13 @@ class _QuizScreenState extends State<QuizScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1B5E20).withValues(alpha: 0.1),
+                          color: const Color(0xFF1565C0).withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           currentQ.sectionNumber,
                           style: const TextStyle(
-                            color: Color(0xFF1B5E20),
+                            color: Color(0xFF1565C0),
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                           ),
@@ -413,7 +413,7 @@ class _QuizScreenState extends State<QuizScreen> {
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
-                              color: Color(0xFF1B5E20),
+                              color: Color(0xFF1565C0),
                             ),
                           ),
                           const SizedBox(height: 6),
@@ -457,7 +457,7 @@ class _QuizScreenState extends State<QuizScreen> {
                       ? 'إنهاء الاختبار'
                       : 'السؤال التالي'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF1B5E20),
+                    backgroundColor: const Color(0xFF1565C0),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   ),
@@ -477,7 +477,7 @@ class _QuizScreenState extends State<QuizScreen> {
       label: Text(label),
       selected: isSelected,
       onSelected: (_) => _loadQuestionsForMode(modeIndex),
-      selectedColor: const Color(0xFF1B5E20),
+      selectedColor: const Color(0xFF1565C0),
       labelStyle: TextStyle(
         color: isSelected ? Colors.white : Colors.black87,
         fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
@@ -646,7 +646,7 @@ class _QuizScreenState extends State<QuizScreen> {
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1B5E20),
+                  color: Color(0xFF1565C0),
                 ),
               ),
             ],

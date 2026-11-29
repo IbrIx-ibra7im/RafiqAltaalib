@@ -43,13 +43,13 @@ class _StudyNotesScreenState extends State<StudyNotesScreen> {
       text: editIndex != null ? _notes[editIndex]['content'] as String : '',
     );
     String selectedColor = editIndex != null
-        ? (_notes[editIndex]['color'] as String? ?? 'red')
-        : 'red';
+        ? (_notes[editIndex]['color'] as String? ?? 'blue')
+        : 'blue';
 
     final colors = {
-      'red': AppTheme.primaryMaroon,
-      'blue': Colors.blue.shade700,
-      'green': Colors.green.shade700,
+      'blue': AppTheme.primaryBlue,
+      'teal': Colors.teal.shade700,
+      'indigo': Colors.indigo.shade700,
       'orange': Colors.orange.shade700,
       'purple': Colors.purple.shade700,
     };
@@ -159,21 +159,23 @@ class _StudyNotesScreenState extends State<StudyNotesScreen> {
 
   Color _getNoteColor(String colorName) {
     switch (colorName) {
-      case 'blue': return Colors.blue.shade700;
-      case 'green': return Colors.green.shade700;
+      case 'blue': return AppTheme.primaryBlue;
+      case 'teal': return Colors.teal.shade700;
+      case 'indigo': return Colors.indigo.shade700;
       case 'orange': return Colors.orange.shade700;
       case 'purple': return Colors.purple.shade700;
-      default: return AppTheme.primaryMaroon;
+      default: return AppTheme.primaryBlue;
     }
   }
 
   Color _getNoteBackground(String colorName) {
     switch (colorName) {
-      case 'blue': return Colors.blue.shade50;
-      case 'green': return Colors.green.shade50;
+      case 'blue': return const Color(0xFFF0F7FF);
+      case 'teal': return Colors.teal.shade50;
+      case 'indigo': return Colors.indigo.shade50;
       case 'orange': return Colors.orange.shade50;
       case 'purple': return Colors.purple.shade50;
-      default: return const Color(0xFFFFF5F5);
+      default: return const Color(0xFFF0F7FF);
     }
   }
 

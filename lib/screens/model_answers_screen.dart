@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/exam_dataset.dart';
 import '../models/exam_models.dart';
@@ -186,14 +186,14 @@ class _ModelAnswersScreenState extends State<ModelAnswersScreen>
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFF1B5E20).withValues(alpha: 0.08),
+        color: const Color(0xFF1565C0).withValues(alpha: 0.08),
         border: Border(
           bottom: BorderSide(color: Colors.green.withValues(alpha: 0.2)),
         ),
       ),
       child: Row(
         children: [
-          const Icon(Icons.assignment_turned_in_outlined, color: Color(0xFF1B5E20)),
+          const Icon(Icons.assignment_turned_in_outlined, color: Color(0xFF1565C0)),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -204,7 +204,7 @@ class _ModelAnswersScreenState extends State<ModelAnswersScreen>
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
-                    color: Color(0xFF1B5E20),
+                    color: Color(0xFF1565C0),
                   ),
                 ),
                 Text(
@@ -217,7 +217,7 @@ class _ModelAnswersScreenState extends State<ModelAnswersScreen>
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(0xFF1B5E20),
+              color: const Color(0xFF1565C0),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
@@ -388,12 +388,12 @@ class _ModelAnswersScreenState extends State<ModelAnswersScreen>
                     children: [
                       const Row(
                         children: [
-                          Icon(Icons.verified, color: Color(0xFF2E7D32), size: 18),
+                          Icon(Icons.verified, color: Color(0xFF0D47A1), size: 18),
                           SizedBox(width: 6),
                           Text(
                             'الإجابة النموذجية المعتمدة:',
                             style: TextStyle(
-                              color: Color(0xFF1B5E20),
+                              color: Color(0xFF1565C0),
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
                             ),
@@ -406,7 +406,7 @@ class _ModelAnswersScreenState extends State<ModelAnswersScreen>
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF1B5E20),
+                          color: Color(0xFF1565C0),
                           height: 1.5,
                         ),
                       ),
@@ -463,7 +463,7 @@ class _ModelAnswersScreenState extends State<ModelAnswersScreen>
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2E7D32),
+                      color: Color(0xFF0D47A1),
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -537,7 +537,7 @@ ${q.explanation}
   Color _getTypeColor(QuestionType type) {
     switch (type) {
       case QuestionType.trueFalse:
-        return const Color(0xFF2E7D32);
+        return const Color(0xFF0D47A1);
       case QuestionType.multipleChoice:
         return const Color(0xFF0277BD);
       case QuestionType.fillInBlank:

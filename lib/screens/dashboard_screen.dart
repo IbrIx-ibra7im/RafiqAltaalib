@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../data/exam_dataset.dart';
 import '../models/exam_models.dart';
@@ -55,7 +55,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF1B5E20),
+              backgroundColor: const Color(0xFF1565C0),
               foregroundColor: Colors.white,
             ),
             onPressed: () {
@@ -111,7 +111,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       label: const Text('صح ( ✓ )'),
                       selected: isTrue,
                       onSelected: (val) => setDlgState(() => isTrue = true),
-                      selectedColor: const Color(0xFF1B5E20),
+                      selectedColor: const Color(0xFF1565C0),
                       labelStyle: TextStyle(color: isTrue ? Colors.white : Colors.black87),
                     ),
                     const SizedBox(width: 8),
@@ -146,7 +146,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               child: const Text('إلغاء'),
             ),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF1B5E20), foregroundColor: Colors.white),
+              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF1565C0), foregroundColor: Colors.white),
               onPressed: () {
                 if (promptController.text.trim().isNotEmpty) {
                   final newQ = QuestionItem(
@@ -196,7 +196,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)],
+                  colors: [Color(0xFF1565C0), Color(0xFF0D47A1)],
                   begin: Alignment.topRight,
                   end: Alignment.bottomLeft,
                 ),
@@ -250,7 +250,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   title: 'إجمالي الأسئلة',
                   value: '${ExamDataset.allQuestions.length}',
                   icon: Icons.quiz,
-                  color: const Color(0xFF2E7D32),
+                  color: const Color(0xFF0D47A1),
                 ),
                 const SizedBox(width: 12),
                 _buildStatTile(
@@ -293,7 +293,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.campaign, color: Color(0xFF1B5E20)),
+                        const Icon(Icons.campaign, color: Color(0xFF1565C0)),
                         const SizedBox(width: 8),
                         const Expanded(
                           child: Text(
@@ -302,7 +302,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           ),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.edit, size: 20, color: Color(0xFF1B5E20)),
+                          icon: const Icon(Icons.edit, size: 20, color: Color(0xFF1565C0)),
                           onPressed: _editAnnouncementDialog,
                           tooltip: 'تعديل الرسالة',
                         ),
@@ -361,7 +361,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               title: 'إضافة سؤال تدريبي جديد إلى البنك',
               subtitle: 'توسيع بنك الأسئلة بأسئلة وملاحظات تفاعلية مخصصة.',
               icon: Icons.add_circle_outline,
-              color: const Color(0xFF1B5E20),
+              color: const Color(0xFF1565C0),
               onTap: _addNewQuestionDialog,
             ),
 
@@ -386,7 +386,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               title: 'مستودع المشروع وإدارة الإصدارات (GitHub)',
               subtitle: 'الانتقال المباشر لصفحة المستودع وإدارة التحديثات والأكواد.',
               icon: Icons.code,
-              color: const Color(0xFF2E7D32),
+              color: const Color(0xFF0D47A1),
               onTap: () {
                 launchUrl(
                   Uri.parse('https://github.com/IbrIx-ibra7im/RafiqAltaalib'),

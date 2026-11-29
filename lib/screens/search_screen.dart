@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../data/exam_dataset.dart';
 import '../models/exam_models.dart';
 import 'model_answers_screen.dart';
@@ -63,7 +63,7 @@ class _SearchScreenState extends State<SearchScreen> {
               onChanged: _onSearchChanged,
               decoration: InputDecoration(
                 hintText: 'ابحث عن مصطلح، اسم عالم، فصيلة، أو جزء من السؤال...',
-                prefixIcon: const Icon(Icons.search, color: Color(0xFF1B5E20)),
+                prefixIcon: const Icon(Icons.search, color: Color(0xFF1565C0)),
                 suffixIcon: _query.isNotEmpty
                     ? IconButton(
                         icon: const Icon(Icons.clear),
@@ -131,8 +131,8 @@ class _SearchScreenState extends State<SearchScreen> {
                         child: ListTile(
                           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                           leading: CircleAvatar(
-                            backgroundColor: const Color(0xFF1B5E20).withValues(alpha: 0.1),
-                            child: const Icon(Icons.eco, color: Color(0xFF1B5E20), size: 20),
+                            backgroundColor: const Color(0xFF1565C0).withValues(alpha: 0.1),
+                            child: const Icon(Icons.eco, color: Color(0xFF1565C0), size: 20),
                           ),
                           title: Text(
                             q.prompt,
@@ -146,7 +146,7 @@ class _SearchScreenState extends State<SearchScreen> {
                               const SizedBox(height: 4),
                               Text(
                                 '${q.sectionNumber} • ${q.category}',
-                                style: const TextStyle(color: Color(0xFF2E7D32), fontSize: 11, fontWeight: FontWeight.w600),
+                                style: const TextStyle(color: Color(0xFF0D47A1), fontSize: 11, fontWeight: FontWeight.w600),
                               ),
                               const SizedBox(height: 4),
                               Text(
