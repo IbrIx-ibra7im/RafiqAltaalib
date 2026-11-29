@@ -4,17 +4,6 @@
 
 ---
 
-### 📱 صور من داخل التطبيق
-
-<div align="center">
-  <img src="screenshots/login_screen.jpg" width="23%" alt="تسجيل الدخول" />
-  <img src="screenshots/home_screen.jpg" width="23%" alt="الشاشة الرئيسية" />
-  <img src="screenshots/quizzes_screen.jpg" width="23%" alt="الاختبارات التفاعلية" />
-  <img src="screenshots/lessons_screen.jpg" width="23%" alt="الدروس والملخصات" />
-</div>
-
----
-
 ### 📥 التحميل والإصدار
 
 - **رقم الإصدار:** `v2.1.0`
